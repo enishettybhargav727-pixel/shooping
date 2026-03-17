@@ -1,0 +1,160 @@
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <style>
+    .container {
+      background-color: grey;
+      width: 285px;
+      height: 250px;
+      margin: auto;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+    }
+
+    input {
+      border-radius: 3px;
+      border: none;
+      padding: 5px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .submit {
+      width: 50%;
+      background-color: blue;
+      color: white;
+      cursor: pointer;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form method="post" action="/register">
+      <h2>Resgiter form</h2>
+      <input type="email" class="email" name="email" placeholder="Enter the emailid" required>
+      <input type="password" class="password" name="password" placeholder="Enter the password" required>
+      <input type="submit" name="submit" class="submit">
+
+      <p style="margin-top:10px; font-size:14px; text-align:center;">
+        Don't have an account? <a href="/login">Register</a>
+      </p>
+    </form>
+  </div>
+</body>
+</html>  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      width: 320px;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      color: #222;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #333;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: #4a90e2;
+    }
+
+    input[type="submit"] {
+      background: #4a90e2;
+      color: white;
+      border: none;
+      padding: 9px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    input[type="submit"]:hover {
+      background: #357abd;
+    }
+
+    p {
+      font-size: 0.82rem;
+      text-align: center;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    p a {
+      color: #4a90e2;
+      text-decoration: none;
+    }
+
+    p a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Please Register Here</h2>
+    <form method="post" action="/login">
+      <input type="email" name="email" placeholder="Email address" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="submit" value="Login">
+      <p>If you have already have account? <a href="/login">Login</a></p>
+    </form>
+  </div>
+</body>
+</html>

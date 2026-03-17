@@ -1,0 +1,26 @@
+# Step 1 — Download the repo
+git clone https://github.com/someone/their-project.git
+
+# Step 2 — Go inside main folder
+cd their-project
+
+# Step 3 — Create your branch
+git checkout -b my-branch
+
+# Step 4 — Make changes to a file
+code index.html
+
+# Step 5 — Check what changed
+git status
+
+# Step 6 — Add your file
+git add index.html
+
+# Step 7 — Save/Commit
+git commit -m "my changes"
+
+# Step 8 — Push to GitHub
+git push origin my-branch
+
+ Simple order to remember:
+clone → cd → branch → change → status → add → commit → push

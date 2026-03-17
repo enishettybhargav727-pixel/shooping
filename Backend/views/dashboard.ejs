@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 30px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      color: #222;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #4a90e2;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      padding: 7px 16px;
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: #e03c3c;
+    }
+
+    main {
+      padding: 24px 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .welcome {
+      font-size: 1.1rem;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .welcome span {
+      color: #4a90e2;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 8px;
+      padding: 16px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .stat-change {
+      font-size: 0.75rem;
+      color: #4caf50;
+      margin-top: 4px;
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      color: #333;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .activity-item:hover { background: #f7f8fa; }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .activity-body { flex: 1; }
+    .activity-body strong { font-size: 0.875rem; color: #222; display: block; }
+    .activity-body span { font-size: 0.77rem; color: #888; }
+    .activity-time { font-size: 0.75rem; color: #aaa; white-space: nowrap; }
+
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-btn {
+      padding: 9px 14px;
+      background: #f7f8fa;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      color: #333;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .action-btn:hover { background: #eef0f3; }
+
+    @media (max-width: 800px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .lower-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Dashboard</h1>
+  <div class="header-right">
+    <div class="avatar">AM</div>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</header>
+
+<main>
+  <div class="welcome">Good morning, <span>Alex</span> 👋</div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Visits</div>
+      <div class="stat-value">2,847</div>
+      <div class="stat-change">↑ 12.5% this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Active Projects</div>
+      <div class="stat-value">38</div>
+      <div class="stat-change">↑ 3 new this month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Tasks Done</div>
+      <div class="stat-value">194</div>
+      <div class="stat-change">↑ 8% vs last week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Notifications</div>
+      <div class="stat-value">7</div>
+      <div class="stat-change" style="color:#f0a500;">3 need attention</div>
+    </div>
+  </div>
+
+  <div class="lower-grid">
+    <div class="card">
+      <h3>Recent Activity</h3>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="dot" style="background:#4caf50"></div>
+          <div class="activity-body"><strong>New team member joined</strong><span>Jordan Lee accepted the invite</span></div>
+          <div class="activity-time">2m ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="dot" style="background:#4a90e2"></div>
+          <div class="activity-body"><strong>Project milestone reached</strong><span>Phase 2 of Nexus Redesign complete</span></div>
+          <div class="activity-time">1h ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="dot" style="background:#e91e8c"></div>
+          <div class="activity-body"><strong>Report exported</strong><span>Monthly analytics PDF by Sam K.</span></div>
+          <div class="activity-time">3h ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="dot" style="background:#f0a500"></div>
+          <div class="activity-body"><strong>API key rotated</strong><span>Production key updated for security</span></div>
+          <div class="activity-time">Yesterday</div>
+        </div>
+        <div class="activity-item">
+          <div class="dot" style="background:#4caf50"></div>
+          <div class="activity-body"><strong>Deployment successful</strong><span>v2.4.1 deployed to production</span></div>
+          <div class="activity-time">Yesterday</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <div class="quick-actions">
+        <button class="action-btn">＋ New Project</button>
+        <button class="action-btn">👥 Invite Member</button>
+        <button class="action-btn">📊 Generate Report</button>
+        <button class="action-btn">🔗 Connect Integration</button>
+        <button class="action-btn">📁 Upload Files</button>
+        <button class="action-btn">⚙️ Account Settings</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
